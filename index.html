@@ -1,19 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My Github Page</title>
+    <title>XSamurai's Site</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" href="./style.css">
 </head>
-<body class="google-sans-font">
-    <h1>Welcome To my site!</h1>
-    <h4>This is where I will post all my projects.</h4>
-    
-    <!-- Repository elements will be injected here -->
-    <div id="repo-list"></div>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<body class="google-sans-font">
+    <header class="sidebar">
+        <h1 id="title">XSamurai's Site</h1>
+        <p class="tagline">This is where I will post all my projects.</p>
+        <nav>
+            <a href="#featured">Featured</a>
+            <a href="#projects">Projects</a>
+        </nav>
+        <a class="github-link" href="https://github.com/XSamuraiCoder">GitHub<span class="material-icons">open_in_new</span></a>
+    </header>
+    <main class="content">
+            <!-- Filled in from featured.js -->
+            <section id="featured">
+                <div class="featured-header">
+                    <img id="featured-logo" alt="" width="72" height="72" hidden>
+                    <div>
+                        <h2 id="featured-title"></h2>
+                        <p id="featured-desc"></p>
+                    </div>
+                </div>
+                <div class="repo-links">
+                    <a class="button" id="featured-page">Open page</a>
+                    <a id="featured-repo">Open repo</a>
+                </div>
+            </section>
+            <section id="projects">
+                <h2>Projects</h2>
+                <ul id="repo-list"></ul>
+            </section>
+    </main>
+    <script src="./featured.js"></script>
     <script src="./script.js"></script>
 </body>
+
 </html>

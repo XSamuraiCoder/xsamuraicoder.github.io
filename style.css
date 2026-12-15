@@ -1,5 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap");
 
+:root {
+    --color-bg: #0f1419;        /* page background */
+    --color-surface: #1a212b;   /* sidebar, top bar, cards */
+    --color-text: #e6e9ef;      /* main text */
+    --color-muted: #8b96a5;     /* secondary text */
+    --color-accent: #7aa2f7;    /* links, highlights */
+    --color-border: #2d3748;    /* outlines and dividers */
+}
 
 .google-sans-font {
   font-family: "Google Sans", sans-serif;
@@ -10,33 +18,212 @@
     "GRAD" 0;
 }
 
-h1, h4 {
-    text-align: center;
+.material-icons {
+    font-size: inherit;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 8px;
+    margin: 8px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 8px;
+    height: calc(100vh - 16px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 20px;
+    background-color: var(--color-surface);
+    border-radius: 10px;
+}
+
+#title {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.tagline {
+    margin: 8px 0 24px;
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar a {
+    color: var(--color-text);
+}
+
+.github-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;
+}
+
+.content {
+    width: 100%;
+    max-width: 1040px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 24px 32px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 32px 0 12px;
+}
+
+#featured {
+    margin-top: 24px;
+    padding: 24px;
+    background-color: var(--color-surface);
+    border-radius: 10px;
+}
+
+.featured-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#featured-logo {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#featured h2 {
+    margin: 0 0 4px;
+    font-size: 28px;
+}
+
+#featured p {
+    margin: 0;
+}
+
+#featured .repo-links {
+    margin-top: 20px;
 }
 
 #repo-list {
-    display: flex;
-    flex-wrap: wrap; /* Allows items to drop to the next line */
-    order: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.repo_element {
-    width: calc(33.333% - 16px);
-    margin: 8px;
-    padding: 16px 20px;
-    box-sizing: border-box;
-    border-radius: 30px;
-    background-color: rgb(219, 224, 230);
+#repo-list li {
     display: flex;
-    flex-direction: column;   /* stack title, description, links */
-    height: 250px;
+    flex-direction: column;
+    padding: 16px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+.repo-title {
+    margin: 0;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.repo-meta {
+    display: block;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.repo-desc {
+    margin: 10px 0 0;
+    font-size: 15px;
+}
+
+.repo-links {
+    display: flex;
     align-items: center;
-    text-align: center;
+    gap: 16px;
 }
 
-.repo-title { font-size: 24px; margin: 0 0 8px; }
-.repo-desc  { font-size: 18px; margin: 0; flex-grow: 1; } /* pushes links to the bottom */
-.repo-links { display: flex; gap: 16px; margin-top: 12px; }
+#repo-list .repo-links {
+    margin-top: auto;
+    padding-top: 14px;
+}
 
-@media (max-width: 800px) { .repo_element { width: calc(50% - 16px); } }
-@media (max-width: 500px) { .repo_element { width: 100%; } }
+.button {
+    padding: 8px 16px;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+@media (max-width: 700px) {
+    body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+        padding: 16px;
+    }
+
+    .tagline {
+        margin-bottom: 12px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .github-link {
+        margin-top: 12px;
+    }
+
+    .content {
+        padding: 0 8px 24px;
+    }
+
+    #featured {
+        margin-top: 8px;
+        padding: 16px;
+    }
+}
